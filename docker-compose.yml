@@ -40,21 +40,22 @@ services:
     ports:
       - "8080:8080"
 
-  minio:
-    image: minio/minio:latest   # pin a RELEASE.* tag once you've pulled one that works
-    command: ["server", "/data", "--console-address", ":9001"]
+  # S3-compatible object storage. (MinIO pulled its public images in 2025-26,
+  # so this is RustFS, which speaks the same S3 API. Your code doesn't change.)
+  s3:
+    image: rustfs/rustfs:latest   # pin a version tag once one works
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ACCESS_KEY: ${MINIO_ROOT_USER}       # .env names kept for compatibility
+      RUSTFS_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
     volumes:
-      - miniodata:/data
+      - s3data:/data
     ports:
       - "9000:9000"   # S3 API (presigned URLs point here)
       - "9001:9001"   # web console
-    healthcheck:
-      test: ["CMD", "mc", "ready", "local"]   # image ships mc, not curl
-      interval: 5s
-      retries: 10
 
   # One-shot: creates the bucket and uploads seed documents, then exits.
   storage-seed:
@@ -62,7 +63,7 @@ services:
     command: ["python", "seed_storage.py"]
     environment: &appenv
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      S3_ENDPOINT: http://minio:9000                # in-network, for the app's own reads/writes
+      S3_ENDPOINT: http://s3:9000                # in-network, for the app's own reads/writes
       S3_PUBLIC_ENDPOINT: http://${LAB_HOST}:9000   # what browsers on the LAN can reach (presigned URLs)
       S3_ACCESS_KEY: ${MINIO_ROOT_USER}
       S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
@@ -71,8 +72,8 @@ services:
       OIDC_JWKS_URL: http://keycloak:8080/realms/lab/protocol/openid-connect/certs
       OIDC_AUDIENCE: docapp
     depends_on:
-      minio:
-        condition: service_healthy
+      s3:
+        condition: service_started   # seed_storage.py retries until S3 answers
     restart: "no"
 
   app:
@@ -119,4 +120,4 @@ services:
 
 volumes:
   pgdata:
-  miniodata:
+  s3data:

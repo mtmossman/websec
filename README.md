@@ -15,7 +15,7 @@ exploit, a fix commit and a regression test.
 | app        | Flask API (you write this), direct   | http://LAB_HOST:5000      |
 | keycloak   | OIDC identity provider, realm `lab`  | http://LAB_HOST:8080      |
 | postgres   | Document metadata                    | LAB_HOST:5432             |
-| minio      | S3-compatible document storage       | http://LAB_HOST:9001 (console) |
+| s3         | S3-compatible storage (RustFS)       | http://LAB_HOST:9001 (console) |
 
 Tenants: `acme` (alice, carol) and `globex` (bob). Passwords are `<name>-pass`.
 

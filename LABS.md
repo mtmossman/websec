@@ -171,15 +171,15 @@ without a trailing slash still a bug? (Think: `/var/log/application-backup/`.)
 - **CSRF:** only matters if auth is a *cookie*. Add a cookie-session login path
   and show the difference from Bearer tokens.
 - **SSRF:** `POST /import {"url": ...}` that fetches a URL and saves it as a
-  document. Make it fetch `http://minio:9000/...` or `http://keycloak:8080/...`
+  document. Make it fetch `http://s3:9000/...` or `http://keycloak:8080/...`
   from inside the network. Explain why that's the AWS metadata-service attack.
 
 ---
 
 ## Lab 8: Presigned URLs
 
-Change `/documents/<id>` to return a presigned MinIO URL instead of the bytes.
-Use `get_s3(public=True)` to sign it, or the URL will point at `minio:9000`, which your tower can't resolve.
+Change `/documents/<id>` to return a presigned S3 URL instead of the bytes.
+Use `get_s3(public=True)` to sign it, or the URL will point at `s3:9000`, which your tower can't resolve.
 - Give it 24h expiry. Paste it into a browser on a *different* machine with *no token*. What does that prove?
 - What's the right expiry? What else limits the blast radius?
 

@@ -10,6 +10,7 @@ import os
 import boto3
 import psycopg
 import requests
+from botocore.config import Config
 from flask import Flask, g, jsonify
 from psycopg.rows import dict_row
 
@@ -34,7 +35,7 @@ def close_db(_exc):
 
 def get_s3(public=False):
     """public=True signs URLs for the LAN-reachable endpoint (use it for presigned
-    URLs in Lab 8). The default talks to MinIO over the internal Docker network."""
+    URLs in Lab 8). The default talks to S3 over the internal Docker network."""
     endpoint = os.environ["S3_PUBLIC_ENDPOINT" if public else "S3_ENDPOINT"]
     return boto3.client(
         "s3",
@@ -42,6 +43,7 @@ def get_s3(public=False):
         aws_access_key_id=os.environ["S3_ACCESS_KEY"],
         aws_secret_access_key=os.environ["S3_SECRET_KEY"],
         region_name="us-east-1",
+        config=Config(s3={"addressing_style": "path"}),
     )
 
 
@@ -59,9 +61,9 @@ def health():
         status["postgres"] = f"error: {e}"
     try:
         get_s3().head_bucket(Bucket=BUCKET)
-        status["minio"] = "ok"
+        status["s3"] = "ok"
     except Exception as e:  # noqa: BLE001
-        status["minio"] = f"error: {e}"
+        status["s3"] = f"error: {e}"
     try:
         r = requests.get(os.environ["OIDC_JWKS_URL"], timeout=3)
         status["keycloak_jwks"] = "ok" if r.ok else f"http {r.status_code}"
