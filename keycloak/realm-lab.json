@@ -1,0 +1,77 @@
+{
+  "realm": "lab",
+  "enabled": true,
+  "accessTokenLifespan": 900,
+  "groups": [
+    { "name": "acme" },
+    { "name": "globex" }
+  ],
+  "users": [
+    {
+      "username": "alice",
+      "email": "alice@acme.test",
+      "firstName": "Alice",
+      "lastName": "Acme",
+      "enabled": true,
+      "emailVerified": true,
+      "groups": ["/acme"],
+      "credentials": [{ "type": "password", "value": "alice-pass", "temporary": false }]
+    },
+    {
+      "username": "carol",
+      "email": "carol@acme.test",
+      "firstName": "Carol",
+      "lastName": "Acme",
+      "enabled": true,
+      "emailVerified": true,
+      "groups": ["/acme"],
+      "credentials": [{ "type": "password", "value": "carol-pass", "temporary": false }]
+    },
+    {
+      "username": "bob",
+      "email": "bob@globex.test",
+      "firstName": "Bob",
+      "lastName": "Globex",
+      "enabled": true,
+      "emailVerified": true,
+      "groups": ["/globex"],
+      "credentials": [{ "type": "password", "value": "bob-pass", "temporary": false }]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "docapp",
+      "name": "Document app",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://${LAB_HOST}:5000/*", "http://${LAB_HOST}:8000/*", "http://localhost:5000/*"],
+      "webOrigins": ["http://${LAB_HOST}:5000", "http://${LAB_HOST}:8000", "http://localhost:5000"],
+      "protocolMappers": [
+        {
+          "name": "tenant-groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "config": {
+            "claim.name": "groups",
+            "full.path": "false",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "docapp-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "docapp",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ]
+}

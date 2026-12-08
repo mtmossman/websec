@@ -1,0 +1,122 @@
+# AppSec lab — intentionally vulnerable by design once you start the labs.
+# Exposed on all interfaces so you can reach it from other machines on your LAN.
+# Set LAB_HOST in .env to this server's LAN IP or hostname.
+# Tear it down (docker compose down -v) when you're done.
+
+name: appsec-lab
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"   # psql / DBeaver from your tower
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      # Tokens are minted with iss=http://<LAB_HOST>:8080/realms/lab no matter
+      # who asks. The app reaches Keycloak internally at keycloak:8080.
+      # Lab 2 makes you deal with that difference on purpose.
+      KC_HOSTNAME: http://${LAB_HOST}:8080
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HEALTH_ENABLED: "true"
+      LAB_HOST: ${LAB_HOST}   # substituted into the realm file's redirect URIs
+    volumes:
+      - ./keycloak/realm-lab.json:/opt/keycloak/data/import/realm-lab.json:ro
+    ports:
+      - "8080:8080"
+
+  minio:
+    image: minio/minio:latest   # pin a RELEASE.* tag once you've pulled one that works
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - miniodata:/data
+    ports:
+      - "9000:9000"   # S3 API (presigned URLs point here)
+      - "9001:9001"   # web console
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]   # image ships mc, not curl
+      interval: 5s
+      retries: 10
+
+  # One-shot: creates the bucket and uploads seed documents, then exits.
+  storage-seed:
+    build: ./app
+    command: ["python", "seed_storage.py"]
+    environment: &appenv
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      S3_ENDPOINT: http://minio:9000                # in-network, for the app's own reads/writes
+      S3_PUBLIC_ENDPOINT: http://${LAB_HOST}:9000   # what browsers on the LAN can reach (presigned URLs)
+      S3_ACCESS_KEY: ${MINIO_ROOT_USER}
+      S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      S3_BUCKET: documents
+      OIDC_ISSUER: http://${LAB_HOST}:8080/realms/lab
+      OIDC_JWKS_URL: http://keycloak:8080/realms/lab/protocol/openid-connect/certs
+      OIDC_AUDIENCE: docapp
+    depends_on:
+      minio:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build: ./app
+    environment: *appenv
+    volumes:
+      - ./app:/app            # live reload: edit on the server, Flask restarts
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      storage-seed:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_started
+
+  # ModSecurity v3 + OWASP Core Rule Set, as a reverse proxy in front of the app.
+  #   http://LAB_HOST:8000  -> through the WAF
+  #   http://LAB_HOST:5000  -> straight to the app (left open ON PURPOSE: Lab 11)
+  waf:
+    image: owasp/modsecurity-crs:nginx-alpine   # pin a dated tag once one works
+    environment:
+      BACKEND: http://app:5000
+      PORT: "8080"
+      # DetectionOnly = log, don't block. Flip to On in Lab 11.
+      MODSEC_RULE_ENGINE: ${WAF_MODE:-DetectionOnly}
+      BLOCKING_PARANOIA: ${WAF_PARANOIA:-1}
+      ANOMALY_INBOUND: "5"
+      ANOMALY_OUTBOUND: "4"
+      MODSEC_AUDIT_ENGINE: RelevantOnly
+      MODSEC_AUDIT_LOG_FORMAT: JSON        # one JSON object per event, easy to ship to Elastic
+      MODSEC_AUDIT_LOG: /var/log/modsec/audit.log
+    volumes:
+      # Your tuning lives here. Empty templates to start, and you write the rules.
+      - ./waf/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:/etc/modsecurity.d/owasp-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:ro
+      - ./waf/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf:/etc/modsecurity.d/owasp-crs/rules/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf:ro
+      - ./waf/logs:/var/log/modsec
+    ports:
+      - "8000:8080"
+    depends_on:
+      app:
+        condition: service_started
+
+volumes:
+  pgdata:
+  miniodata:
