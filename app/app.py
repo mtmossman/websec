@@ -73,6 +73,10 @@ def health():
     return jsonify(status), (200 if healthy else 503)
 
 
+@app.get("/documents")
+def list_documents():
+    return "it worked!"
+    #rows = 
 # --- your code starts here ----------------------------------------------------
 #
 # Lab 1:  GET /documents               list documents
