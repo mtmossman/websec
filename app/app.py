@@ -11,7 +11,7 @@ import boto3
 import psycopg
 import requests
 from botocore.config import Config
-from flask import Flask, g, jsonify
+from flask import Flask, g, jsonify, request
 from psycopg.rows import dict_row
 
 app = Flask(__name__)
@@ -75,8 +75,11 @@ def health():
 
 @app.get("/documents")
 def list_documents():
-    return "it worked!"
-    #rows = 
+    tenant_id = request.args.get("tenant_id", "")
+    print(tenant_id)
+    db = psycopg.connect("postgresql://lab:change-me-pg@postgres:5432/docs")
+    rows = db.execute("SELECT * FROM documents").fetchall()
+    return (rows)
 # --- your code starts here ----------------------------------------------------
 #
 # Lab 1:  GET /documents               list documents
