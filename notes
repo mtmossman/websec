@@ -1,0 +1,12 @@
+Some reference commands for postgresql:
+# Table Creation
+create table dummy_table(name varchar(20),address text,age int);
+
+# Inserting Data into Tables
+insert into dummy_table values('XYZ','location-A',25);
+insert into dummy_table values('ABC','location-B',35);
+
+# navigation commands
+\l - List all databases
+\dt - List all tables in the current database
+\r - Reset the connection to the current database
