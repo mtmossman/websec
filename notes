@@ -2,11 +2,27 @@ Some reference commands for postgresql:
 # Table Creation
 create table dummy_table(name varchar(20),address text,age int);
 
+# Displaying Data
+select * from dummy_table;
+select name from dummy_table where age='35'
+
 # Inserting Data into Tables
 insert into dummy_table values('XYZ','location-A',25);
 insert into dummy_table values('ABC','location-B',35);
+
+# Update Data
+update dummy_table set address='location-A' where age=25;
 
 # navigation commands
 \l - List all databases
 \dt - List all tables in the current database
 \r - Reset the connection to the current database
+
+# Example Data
+
+docs=# select * from dummy_table;
+ name |  address   | age
+------+------------+-----
+ DEF  | location-C |  45
+ ABC  | location-B |  50
+ XYZ  | location-A |  25
