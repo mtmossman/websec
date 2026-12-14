@@ -26,3 +26,39 @@ docs=# select * from dummy_table;
  DEF  | location-C |  45
  ABC  | location-B |  50
  XYZ  | location-A |  25
+
+ # Commands for testing postgresql injections
+
+SELECT current_database(), current_user;
+select * from dummy_table;
+
+
+SELECT grantee, privilege_type, is_grantable
+FROM information_schema.table_privileges
+WHERE table_schema = 'public' AND table_name = 'documents'
+ORDER BY grantee, privilege_type;
+
+-- Roles and key attributes
+SELECT rolname, rolsuper, rolcreatedb, rolcreaterole, rolcanlogin
+FROM pg_roles
+ORDER BY rolname;
+
+-- Tables outside PostgreSQL's system schemas
+SELECT table_schema, table_name
+FROM information_schema.tables
+WHERE table_type = 'BASE TABLE'
+  AND table_schema NOT IN ('pg_catalog', 'information_schema')
+ORDER BY table_schema, table_name;
+
+-- Columns ("headers") for the documents table
+SELECT ordinal_position, column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'public' AND table_name = 'documents'
+ORDER BY ordinal_position;
+
+
+# Boolean Behavior
+
+Default SQL behavior (not just PostgreSQL) evaluates each row independently.
+For every row it, it checks: Is tenant_id == 'payload' OR is_true?
+If any part of the condition is TRUE - include that row.

@@ -76,10 +76,24 @@ def health():
 @app.get("/documents")
 def list_documents():
     tenant_id = request.args.get("tenant_id", "")
-    print(tenant_id)
+    
+    # Unsafe sql queries
+    query = "SELECT * from documents where tenant_id = " + "'" + tenant_id + "';" # Only boolean based sql injection works with one - for authentication bypass 
+    # query = "select * from documents where tenant_id = '%s'" % tenant_id
+    # query = "select * from documents where tenant_id = '{}'".format(tenant_id)
+    # query = f"SELECT * from documents where tenant_id = '{tenant_id}'"
+    print(query)
+
     db = psycopg.connect("postgresql://lab:change-me-pg@postgres:5432/docs")
-    rows = db.execute("SELECT * FROM documents").fetchall()
+    rows = db.execute(query).fetchall()
     return (rows)
+
+'''
+Trying a few manual methods for sql injection prior to turning to sqlmap.
+    - Executing multiple commands in a single query
+    - Union based sql injection (extracting data from other tables)
+    - Boolean based sql injection: 'curl -G --data-urlencode "tenant_id=' OR '1'='1" http://compute.home.lab:5000/documents | jq'
+'''
 # --- your code starts here ----------------------------------------------------
 #
 # Lab 1:  GET /documents               list documents
