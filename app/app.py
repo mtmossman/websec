@@ -78,7 +78,7 @@ def list_documents():
     tenant_id = request.args.get("tenant_id", "")
     
     # Unsafe sql queries
-    query = "SELECT * from documents where tenant_id = " + "'" + tenant_id + "';" # Only boolean based sql injection works with one - for authentication bypass 
+    # query = "SELECT * from documents where tenant_id = " + "'" + tenant_id + "';" # Only boolean based sql injection works with one - for authentication bypass 
     # query = "select * from documents where tenant_id = '%s'" % tenant_id
     # query = "select * from documents where tenant_id = '{}'".format(tenant_id)
     # query = f"SELECT * from documents where tenant_id = '{tenant_id}'"
