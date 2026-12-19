@@ -1,0 +1,346 @@
+[
+  {
+    "timestamp": "2026-12-18T14:09:00Z",
+    "source_ip": "192.0.2.20",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:28:00Z",
+    "source_ip": "198.51.100.25",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T14:30:00Z",
+    "source_ip": "198.51.100.25",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:03:00Z",
+    "source_ip": "192.0.2.10",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:24:00Z",
+    "source_ip": "198.51.100.15",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:46:00Z",
+    "source_ip": "203.0.113.40",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T14:19:00Z",
+    "source_ip": "198.51.100.15",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T14:47:00Z",
+    "source_ip": "203.0.113.40",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T14:22:00Z",
+    "source_ip": "198.51.100.15",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T14:11:00Z",
+    "source_ip": "192.0.2.20",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T15:05:00Z",
+    "source_ip": "192.0.2.50",
+    "event_type": "file_access",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:29:00Z",
+    "source_ip": "198.51.100.25",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T14:41:00Z",
+    "source_ip": "203.0.113.30",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T14:37:00Z",
+    "source_ip": "203.0.113.30",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T14:39:00Z",
+    "source_ip": "203.0.113.30",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T15:02:00Z",
+    "source_ip": "192.0.2.50",
+    "event_type": "file_access",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:04:00Z",
+    "source_ip": "192.0.2.10",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T14:36:00Z",
+    "source_ip": "203.0.113.30",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:10:00Z",
+    "source_ip": "192.0.2.20",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T14:31:00Z",
+    "source_ip": "198.51.100.25",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T14:44:00Z",
+    "source_ip": "203.0.113.30",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T14:00:00Z",
+    "source_ip": "192.0.2.10",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T15:03:00Z",
+    "source_ip": "192.0.2.50",
+    "event_type": "file_access",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:21:00Z",
+    "source_ip": "198.51.100.15",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T15:01:00Z",
+    "source_ip": "192.0.2.50",
+    "event_type": "file_access",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  "malformed record",
+  {
+    "timestamp": "2026-12-18T14:43:00Z",
+    "source_ip": "203.0.113.30",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "bob"
+  },
+  {
+    "source_ip": "192.0.2.60",
+    "event_type": "authentication"
+  },
+  {
+    "timestamp": "2026-12-18T14:38:00Z",
+    "source_ip": "203.0.113.30",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T14:23:00Z",
+    "source_ip": "198.51.100.15",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T14:27:00Z",
+    "source_ip": "198.51.100.25",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:12:00Z",
+    "source_ip": "192.0.2.20",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  null,
+  {
+    "timestamp": "2026-12-18T14:40:00Z",
+    "source_ip": "203.0.113.30",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T15:04:00Z",
+    "source_ip": "192.0.2.50",
+    "event_type": "file_access",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:13:00Z",
+    "source_ip": "192.0.2.20",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T15:00:00Z",
+    "source_ip": "192.0.2.50",
+    "event_type": "file_access",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "source_ip": null,
+    "event_type": "authentication",
+    "outcome": "failure"
+  },
+  {
+    "timestamp": "2026-12-18T14:02:00Z",
+    "source_ip": "192.0.2.10",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T14:32:00Z",
+    "source_ip": "198.51.100.25",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T14:45:00Z",
+    "source_ip": "203.0.113.40",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:05:00Z",
+    "source_ip": "192.0.2.10",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T14:42:00Z",
+    "source_ip": "203.0.113.30",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:06:00Z",
+    "source_ip": "192.0.2.10",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:08:00Z",
+    "source_ip": "192.0.2.10",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T14:14:00Z",
+    "source_ip": "192.0.2.20",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "carol"
+  },
+  {
+    "timestamp": "2026-12-18T14:18:00Z",
+    "source_ip": "198.51.100.15",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "alice"
+  },
+  {
+    "timestamp": "2026-12-18T14:20:00Z",
+    "source_ip": "198.51.100.15",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "carol"
+  },
+  {
+    "event_type": "authentication",
+    "outcome": "failure"
+  },
+  {
+    "timestamp": "2026-12-18T14:01:00Z",
+    "source_ip": "192.0.2.10",
+    "event_type": "authentication",
+    "outcome": "failure",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T14:07:00Z",
+    "source_ip": "192.0.2.10",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "bob"
+  },
+  {
+    "timestamp": "2026-12-18T14:48:00Z",
+    "source_ip": "203.0.113.40",
+    "event_type": "authentication",
+    "outcome": "success",
+    "username": "alice"
+  }
+]
